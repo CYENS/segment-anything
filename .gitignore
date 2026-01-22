@@ -41,6 +41,7 @@ _darcs
 
 yarn.lock
 package-lock.json
+service_data/
+*.sqlite
 demo/index.html
 demo/segment-anything-mini-demo@0.1.0
-
