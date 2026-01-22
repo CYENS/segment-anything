@@ -1,0 +1,26 @@
+# Reference: definition_files.rst (Apptainer definition file docs)
+Bootstrap: docker
+From: node:18-bullseye
+
+%environment
+export YARN_CACHE_FOLDER=/tmp/yarn-cache
+export XDG_CACHE_HOME=/tmp/xdg-cache
+export XDG_CONFIG_HOME=/tmp/xdg-config
+export XDG_DATA_HOME=/tmp/xdg-data
+export TMPDIR=/tmp
+export TMP=/tmp
+export TEMP=/tmp
+
+%runscript
+# If a workspace bind is provided, start there for convenience.
+if [ -d /workspace ]; then
+  cd /workspace
+fi
+
+mkdir -p "$YARN_CACHE_FOLDER" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
+
+if [ "$#" -eq 0 ]; then
+  exec bash -l
+fi
+
+exec "$@"

@@ -38,5 +38,9 @@ _darcs
 
 # demo 
 **/node_modules
+
 yarn.lock
 package-lock.json
+demo/index.html
+demo/segment-anything-mini-demo@0.1.0
+
